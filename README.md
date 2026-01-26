@@ -36,33 +36,6 @@ python darts_bot.py
 Das Skript in `darts_bot.py` enthält eine Beispiel-`main()` mit Ausgaben zu
 Trefferwahrscheinlichkeiten und wahrscheinlichen Scores bei gegebenem Restscore.
 
-## Nutzung als Modul (Beispiel)
-```python
-from darts_bot import find_checkout_way, average, visualize_leg
-
-sigma = 18.0  # kleinere Werte = präziser
-n = 50000     # Monte-Carlo-Iterationen für Trefferwahrscheinlichkeiten
-
-checkout_table = find_checkout_way(sigma, n)
-avg, double_quote = average(sigma, legs=200, checkout_table=checkout_table)
-print(avg, double_quote)
-
-# Optional: Visualisierung
-visualize_leg(sigma, checkout_table, outfile="leg.png", seed=1)
-```
-
-## Wichtige Funktionen
-- `find_checkout_way(sigma, n, ...)`: baut eine Checkout-Tabelle über 2..170.
-- `play_leg(sigma, checkout_table)`: simuliert ein Leg (501) und liefert Dartanzahl.
-- `average(sigma, legs, checkout_table)`: Average und Doppelquote über mehrere Legs.
-- `get_probs(sigma, n)`: empirische Trefferwahrscheinlichkeiten für T/D/S/BULL/S25.
-- `visualize_leg(...)`: erstellt ein PNG mit getroffenen Punkten und Board.
-
-## Kalibrierung (Skill -> Average)
-Die Funktion `find_average(avg, N, tolerance)` sucht eine Standardabweichung `sigma`,
-mit der ein gewünschter Average erreicht wird. Das nutzt eine binäre Suche
-mit Monte-Carlo-Auswertung.
-
 ## Hinweise
 - Die Simulation ist stochastisch; Ergebnisse variieren zwischen Runs.
 - Für reproduzierbare Visualisierungen `seed` setzen.
